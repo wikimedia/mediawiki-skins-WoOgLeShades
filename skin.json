@@ -11,7 +11,7 @@
 	"license-name": "GPL-2.0-or-later",
 	"type": "skin",
 	"requires": {
-		"MediaWiki": ">= 1.43"
+		"MediaWiki": ">= 1.46"
 	},
 	"ValidSkinNames": {
 		"woogleshades": {
@@ -28,6 +28,16 @@
 					],
 					"scripts": [
 						"skins.woogleshades.js"
+					],
+					"menus": [
+						"associated-pages",
+						"variants",
+						"views",
+						"actions",
+						"user-menu",
+						"notifications",
+						"user-interface-preferences",
+						"user-page"
 					]
 				}
 			]
@@ -86,6 +96,9 @@
 				"resources/main.js"
 			]
 		}
+	},
+	"config": {
+		"WoogleShadesUseWebFonts": false
 	},
 	"ResourceModuleSkinStyles": {
 		"woogleshades": {

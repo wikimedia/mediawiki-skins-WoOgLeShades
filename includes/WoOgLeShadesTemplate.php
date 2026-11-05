@@ -79,8 +79,8 @@ class WoOgLeShadesTemplate extends BaseTemplate {
 				Html::rawElement( 'div', [ 'id' => 'page-tools' ],
 					Html::rawElement( 'div', [ 'id' => 'page-tools-left' ],
 						$this->getPortlet(
-							'namespaces',
-							$this->data['content_navigation']['namespaces']
+							'associated-pages',
+							$this->data['content_navigation']['associated-pages']
 						)
 					) .
 					$this->getPageToolsRight() .
@@ -437,7 +437,7 @@ class WoOgLeShadesTemplate extends BaseTemplate {
 	 */
 	protected function getUserLinks() {
 		$user = $this->getSkin()->getUser();
-		$personalTools = $this->getPersonalTools();
+		$personalTools = $this->getPersonalToolsClassic();
 
 		$html = '';
 
@@ -493,6 +493,24 @@ class WoOgLeShadesTemplate extends BaseTemplate {
 		$html .= Html::closeElement( 'div' );
 
 		return $html;
+	}
+
+	/**
+	 * Backwards compatibility method to get personal tools the "classic" way, merging
+	 * the user-interface-preferences, user-page, notifications and user-menu menus (T423303).
+	 *
+	 * @return array
+	 */
+	private function getPersonalToolsClassic() {
+		$cNav = $this->get( 'content_navigation' );
+		$personalTools = array_merge(
+			$cNav['user-interface-preferences'],
+			$cNav['user-page'],
+			$cNav['notifications'],
+			$cNav['user-menu']
+		);
+
+		return $this->getSkin()->getPersonalToolsForMakeListItem( $personalTools );
 	}
 
 	/**
