@@ -1,4 +1,7 @@
 <?php
+
+use MediaWiki\Output\OutputPage;
+
 /**
  * SkinTemplate class for the WoOgLeShades skin
  *
